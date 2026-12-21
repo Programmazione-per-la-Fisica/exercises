@@ -4,7 +4,7 @@ Dato un numero in virgola mobile **delta**, letto da tastiera e minore di 𝝅/2
 calcolare il numero **n** di lati che un poligono regolare, inscritto in una
 circonferenza di **raggio unitario**, deve avere affinché **(𝝅 - area) < delta**
 
-![Poligoni regolari](polygons.png)
+![Poligoni regolari](fig.png)
 
 > [!TIP]
 > L'area di un poligono regolare di **n** lati inscritto in una circonferenza di

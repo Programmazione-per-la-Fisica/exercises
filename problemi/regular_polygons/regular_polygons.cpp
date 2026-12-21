@@ -15,7 +15,7 @@ int n_from_delta(double delta) {
   assert(delta < 0.5 * std::numbers::pi && delta > 0.0);
 
   int i{3};
-  for (; std::numbers::pi - area(i, 1.0) >= delta; ++i);
+  for (; std::numbers::pi - delta >= area(i, 1.0); ++i);
 
   return i;
 }
@@ -27,7 +27,7 @@ TEST_CASE("Testing the area function") {
   CHECK(area(4, 2.0) == doctest::Approx(8.0));
 }
 
-TEST_CASE("Testing the area function") {
+TEST_CASE("Testing the n_from_delta function") {
   CHECK(n_from_delta(1.5) == 4);
   CHECK(n_from_delta(1.0) == 5);
   CHECK(n_from_delta(0.5) == 7);
