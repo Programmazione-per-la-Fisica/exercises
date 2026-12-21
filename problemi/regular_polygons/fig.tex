@@ -1,0 +1,40 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+
+\newcommand{\poligonoregolare}[3]{%
+  \begin{scope}[shift={(#1,0)}]
+    \draw[black,dashed] (0,0) circle (1);
+
+    \pgfmathsetmacro{\ultimo}{int(#2-1)}
+    \foreach \k in {0,...,\ultimo} {
+      \pgfmathsetmacro{\ang}{90+\k*360/#2}
+      \pgfmathsetmacro{\px}{cos(\ang)}
+      \pgfmathsetmacro{\py}{sin(\ang)}
+      \coordinate (P\k) at (\px,\py);
+    }
+
+    \draw[black] (P0)
+      \foreach \k in {1,...,\ultimo} { -- (P\k) }
+      -- cycle;
+
+    \foreach \k in {0,...,\ultimo} {
+      \fill[black] (P\k) circle (1.8pt);
+    }
+    \fill[gray] (0,0) circle (1.8pt);
+
+    \node[below=6pt] at (0,-1) {\small #3};
+  \end{scope}
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \poligonoregolare{0}{3}{triangolo equilatero}
+  \poligonoregolare{3.4}{4}{quadrato}
+  \poligonoregolare{6.8}{5}{pentagono}
+  \poligonoregolare{10.2}{6}{esagono}
+  \poligonoregolare{13.6}{7}{ettagono}
+  \poligonoregolare{17.0}{8}{ottagono}
+\end{tikzpicture}
+\end{document}
